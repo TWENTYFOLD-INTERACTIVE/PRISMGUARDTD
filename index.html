@@ -71,7 +71,7 @@
     background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
     backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 
-  .cta{display:flex;justify-content:center;margin:30px 0 6px}
+  .cta{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin:30px 0 6px}
   .play{position:relative;display:inline-flex;align-items:center;gap:13px;
     padding:16px 30px 16px 26px;border-radius:16px;font-weight:800;font-size:17px;letter-spacing:.2px;
     color:#120018;text-decoration:none;border:0;cursor:pointer;
@@ -84,6 +84,16 @@
   .play svg{width:16px;height:18px;display:block}
   .play small{display:block;font-size:11px;font-weight:700;letter-spacing:1px;opacity:.72;margin-bottom:-2px}
   .play b{font-size:18px;line-height:1}
+  /* the Apple glyph is drawn on a 24x24 grid, so it needs its own box */
+  .play .ap svg{width:19px;height:21px}
+  /* secondary button: for a store the game is not on yet, so the live one leads */
+  .play.ghost{background:rgba(14,9,22,.55);color:#fff;
+    border:1px solid rgba(255,255,255,.16);
+    backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);
+    box-shadow:0 10px 30px rgba(0,0,0,.4)}
+  .play.ghost:hover{box-shadow:0 16px 38px rgba(0,0,0,.5)}
+  .play.ghost .g{background:rgba(255,255,255,.14)}
+  .play.ghost svg{fill:#fff}
 
   /* ---- sections ---------------------------------------------------------- */
   section{padding:44px 0}
@@ -131,9 +141,14 @@
     </div>
 
     <div class="cta">
-      <!-- TODO: once live, set href to your Google Play listing and change the label. -->
+      <!-- TODO: paste the App Store listing URL into href once the app is approved. -->
       <a class="play" href="#">
-        <span class="g"><svg viewBox="0 0 20 22" fill="#120018"><path d="M1 1.3v19.4c0 .6.6 1 1.1.7L18 11.6c.5-.3.5-1 0-1.3L2.1.6C1.6.3 1 .7 1 1.3z"/></svg></span>
+        <span class="g ap"><svg viewBox="0 0 24 24" fill="#120018"><path d="M16.365 1.43c0 1.14-.42 2.2-1.26 3.02-.98.99-2.12 1.56-3.3 1.47-.03-1.13.44-2.28 1.24-3.06.86-.85 2.15-1.46 3.32-1.43zM20.5 17.1c-.6 1.38-.88 2-1.65 3.22-1.08 1.7-2.6 3.82-4.48 3.83-1.67.02-2.1-1.08-4.37-1.07-2.27.01-2.74 1.09-4.42 1.07-1.88-.02-3.32-1.92-4.4-3.62C-1.9 16.9-2.2 11-.44 8.06 1.12 5.5 3.6 4.03 5.9 4.03c2.35 0 3.82 1.28 5.76 1.28 1.88 0 3.03-1.28 5.74-1.28 2.05 0 4.22 1.12 5.77 3.04-5.07 2.78-4.25 10.03.33 12.03z"/></svg></span>
+        <span><small>NOW AVAILABLE ON</small><b>App Store</b></span>
+      </a>
+      <!-- TODO: once live, set href to your Google Play listing and change the label. -->
+      <a class="play ghost" href="#">
+        <span class="g"><svg viewBox="0 0 20 22" fill="#fff"><path d="M1 1.3v19.4c0 .6.6 1 1.1.7L18 11.6c.5-.3.5-1 0-1.3L2.1.6C1.6.3 1 .7 1 1.3z"/></svg></span>
         <span><small>SOON ON</small><b>Google Play</b></span>
       </a>
     </div>
